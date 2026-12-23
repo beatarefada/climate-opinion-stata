@@ -52,13 +52,14 @@ generate str12 region = "Other"
 replace region = "Southeast" if ///
     inlist(GeoName, "District of Columbia", "Virginia", "Alabama", ///
     "Arkansas", "Florida", "Georgia", "Kentucky", "Louisiana", ///
-    "Mississippi", "North Carolina") | ///
-    inlist(GeoName, "South Carolina", "Tennessee", "West Virginia")
+    "Mississippi") | ///
+    inlist(GeoName, "North Carolina", "South Carolina", ///
+    "Tennessee", "West Virginia")
 
 replace region = "West" if ///
     inlist(GeoName, "Alaska", "California", "Colorado", "Hawaii", ///
-    "Idaho", "Montana", "Nevada", "Oregon", "Utah", "Washington") | ///
-    inlist(GeoName, "Wyoming")
+    "Idaho", "Montana", "Nevada", "Oregon", "Utah") | ///
+    inlist(GeoName, "Washington", "Wyoming")
 
 replace region = "Southwest" if ///
     inlist(GeoName, "Arizona", "New Mexico", "Oklahoma", "Texas")
@@ -66,16 +67,16 @@ replace region = "Southwest" if ///
 replace region = "Northeast" if ///
     inlist(GeoName, "Connecticut", "Delaware", "Maine", "Maryland", ///
     "Massachusetts", "New Hampshire", "New Jersey", "New York", ///
-    "Pennsylvania", "Rhode Island") | ///
-    inlist(GeoName, "Vermont")
+    "Pennsylvania") | ///
+    inlist(GeoName, "Rhode Island", "Vermont")
 
 replace region = "Midwest" if ///
     inlist(GeoName, "Illinois", "Indiana", "Iowa", "Kansas", ///
     "Michigan", "Minnesota", "Missouri", "Nebraska", ///
-    "North Dakota", "Ohio") | ///
-    inlist(GeoName, "South Dakota", "Wisconsin")
+    "North Dakota") | ///
+    inlist(GeoName, "Ohio", "South Dakota", "Wisconsin")
 
-* Verify that all states were assigned to a region
+* Verify that all observations were assigned to a region
 assert region != "Other"
 
 * Create numeric identifier for categorical analysis
